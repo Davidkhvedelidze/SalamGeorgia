@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Salam Georgia Tours
 
-## Getting Started
+Premium, family-friendly Georgia travel website for Gulf/GCC travelers. Built with Next.js App Router, TypeScript, Tailwind CSS, and Next.js Route Handlers as the backend.
 
-First, run the development server:
+## Current MVP
+
+- Distinctive responsive editorial landing page
+- Private journey ideas and destination sections
+- WhatsApp lead links
+- Trip planner form connected to `POST /api/trip-requests`
+- Server-side validation, honeypot protection, and lightweight rate limiting
+- `GET /api/health` health endpoint
+- SEO metadata
+- Repo-scoped Codex skills
+- GitHub Actions lint/build workflow
+
+## Local setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create `.env.local`:
 
-## Learn More
+```env
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_WHATSAPP_NUMBER=995XXXXXXXXX
+```
 
-To learn more about Next.js, take a look at the following resources:
+The WhatsApp number should contain digits only in production.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Backend endpoints
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### `GET /api/health`
 
-## Deploy on Vercel
+Returns service status and timestamp.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### `POST /api/trip-requests`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Accepts:
+
+```json
+{
+  "fullName": "Example Guest",
+  "whatsapp": "+966...",
+  "country": "Saudi Arabia",
+  "travelDates": "12–18 September",
+  "adults": 2,
+  "children": 1,
+  "interests": ["Mountains", "Tbilisi"],
+  "airportPickup": "not-sure",
+  "message": "We prefer a relaxed pace."
+}
+```
+
+The current service logs validated requests on the server and returns a request reference. Replace `lib/server/trip-request.service.ts` with PostgreSQL, Supabase, Sanity, CRM, or email persistence before accepting production leads.
+
+## Quality checks
+
+```bash
+npm run lint
+npm run build
+```
+
+## Suggested next steps
+
+1. Replace the placeholder WhatsApp number.
+2. Add real brand photography and an Open Graph image.
+3. Connect trip requests to durable storage and email notification.
+4. Add English/Arabic localization.
+5. Create real tour-detail pages and booking policies.
